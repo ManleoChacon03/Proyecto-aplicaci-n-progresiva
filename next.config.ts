@@ -1,7 +1,13 @@
-import type { NextConfig } from "next";
+declare module 'next-pwa' {
+  import { NextConfig } from 'next'
+  
+  interface PWAConfig {
+    dest?: string
+    register?: boolean
+    skipWaiting?: boolean
+    disable?: boolean
+  }
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-export default nextConfig;
+  function withPWA(config: PWAConfig): (nextConfig: NextConfig) => NextConfig
+  export default withPWA
+}
